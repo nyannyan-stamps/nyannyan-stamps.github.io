@@ -10,7 +10,7 @@ from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).parent
-SITE_URL = "https://rs5725tk-commits.github.io/nyannyan-stamps/"
+SITE_URL = "https://nyannyan-stamps.github.io/"
 AUTHOR_URL = "https://store.line.me/stickershop/author/2554650/ja"
 store = lambda pid: f"https://store.line.me/stickershop/product/{pid}/ja"
 works = json.loads((HERE / "works.json").read_text(encoding="utf-8"))
