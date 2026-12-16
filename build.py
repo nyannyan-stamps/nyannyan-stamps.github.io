@@ -14,6 +14,8 @@ SITE_URL = "https://nyannyan-stamps.github.io/"
 AUTHOR_URL = "https://store.line.me/stickershop/author/2554650/ja"
 store = lambda pid: f"https://store.line.me/stickershop/product/{pid}/ja"
 works = json.loads((HERE / "works.json").read_text(encoding="utf-8"))
+novels = json.loads((HERE / "novels.json").read_text(encoding="utf-8"))
+novel_url = lambda nid: f"https://www.alphapolis.co.jp/novel/668521870/{nid}"
 
 
 def stickers(w, limit=None):
@@ -43,6 +45,21 @@ cards = "\n".join(f'''
       </details>
       <a class="btn" href="{store(w["id"])}" target="_blank" rel="noopener">LINE STOREで見る</a>
     </article>''' for w in rest)
+
+def cover(n):
+    if n.get("cover"):
+        return f'<img class="cover" src="{n["cover"]}" alt="{escape(n["title"])}" loading="lazy">'
+    return f'<div class="cover blank"><span>{escape(n["title"])}</span></div>'
+
+
+ncards = "\n".join(f'''
+    <a class="ncard" href="{novel_url(n["id"])}" target="_blank" rel="noopener">
+      {cover(n)}
+      <h3>{escape(n["title"])}</h3>
+      <p class="meta">{escape(n["genre"])}</p>
+      <p class="desc">{escape(n["desc"])}</p>
+      <span class="more">読んでみる →</span>
+    </a>''' for n in novels["works"])
 
 chips = "".join(
     f'<button class="chip{" on" if i == 0 else ""}" data-cat="{escape(c)}">{escape(c)}</button>'
@@ -106,6 +123,21 @@ html = f'''<!DOCTYPE html>
   .grid img {{ width:100%; }}
   .card .btn {{ margin-top:auto; }}
   .card.hide {{ display:none; }}
+  .novel {{ background:#fff; border:2px solid var(--line); border-radius:28px; padding:28px; text-align:center; }}
+  .novel .lead {{ color:var(--sub); margin:0 0 20px; }}
+  .ncards {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:18px; margin-bottom:24px; }}
+  .ncard {{ display:flex; flex-direction:column; text-decoration:none; color:var(--ink); background:var(--bg);
+    border-radius:18px; padding:16px; transition:transform .15s, box-shadow .15s; }}
+  .ncard:hover {{ transform:translateY(-3px); box-shadow:0 6px 16px rgba(74,59,47,.12); }}
+  .cover {{ width:100%; aspect-ratio:500/711; object-fit:cover; border-radius:10px; }}
+  .cover.blank {{ display:flex; align-items:center; justify-content:center; padding:16px; font-weight:700;
+    font-size:22px; writing-mode:vertical-rl; letter-spacing:.15em;
+    background:linear-gradient(160deg,#F7D9C4,#F3C9A8); color:var(--ink); }}
+  .ncard h3 {{ margin:10px 0 0; font-size:18px; }}
+  .ncard .desc {{ font-size:14px; margin:6px 0 10px; }}
+  .ncard .more {{ margin-top:auto; color:var(--pink); font-weight:700; font-size:14px; }}
+  .btn.ink {{ background:var(--ink); }}
+  .btn.ink:hover {{ box-shadow:0 6px 14px rgba(74,59,47,.3); }}
   footer {{ text-align:center; color:var(--sub); font-size:13px; padding:56px 0 40px; }}
   @media (max-width:640px) {{
     .feature {{ grid-template-columns:1fr; text-align:center; padding:22px; }}
@@ -140,8 +172,16 @@ html = f'''<!DOCTYPE html>
   <div class="cards">{cards}
   </div>
 
+  <h2 class="section">小説も書いています</h2>
+  <section class="novel">
+    <p class="lead">アルファポリスで「{escape(novels["pen"])}」として書いています。<br>{escape(novels["intro"])}</p>
+    <div class="ncards">{ncards}
+    </div>
+    <a class="btn ink" href="{novels["author_url"]}" target="_blank" rel="noopener">ほかの作品もアルファポリスで読む</a>
+  </section>
+
   <footer>
-    © nyannyan ・ 各スタンプはLINE STOREで販売しています
+    © nyannyan ・ 各スタンプはLINE STOREで販売しています ・ 小説はアルファポリスで公開中
   </footer>
 </div>
 <script>

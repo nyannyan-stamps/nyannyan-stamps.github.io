@@ -55,6 +55,21 @@
   .grid img { width:100%; }
   .card .btn { margin-top:auto; }
   .card.hide { display:none; }
+  .novel { background:#fff; border:2px solid var(--line); border-radius:28px; padding:28px; text-align:center; }
+  .novel .lead { color:var(--sub); margin:0 0 20px; }
+  .ncards { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:18px; margin-bottom:24px; }
+  .ncard { display:flex; flex-direction:column; text-decoration:none; color:var(--ink); background:var(--bg);
+    border-radius:18px; padding:16px; transition:transform .15s, box-shadow .15s; }
+  .ncard:hover { transform:translateY(-3px); box-shadow:0 6px 16px rgba(74,59,47,.12); }
+  .cover { width:100%; aspect-ratio:500/711; object-fit:cover; border-radius:10px; }
+  .cover.blank { display:flex; align-items:center; justify-content:center; padding:16px; font-weight:700;
+    font-size:22px; writing-mode:vertical-rl; letter-spacing:.15em;
+    background:linear-gradient(160deg,#F7D9C4,#F3C9A8); color:var(--ink); }
+  .ncard h3 { margin:10px 0 0; font-size:18px; }
+  .ncard .desc { font-size:14px; margin:6px 0 10px; }
+  .ncard .more { margin-top:auto; color:var(--pink); font-weight:700; font-size:14px; }
+  .btn.ink { background:var(--ink); }
+  .btn.ink:hover { box-shadow:0 6px 14px rgba(74,59,47,.3); }
   footer { text-align:center; color:var(--sub); font-size:13px; padding:56px 0 40px; }
   @media (max-width:640px) {
     .feature { grid-template-columns:1fr; text-align:center; padding:22px; }
@@ -166,8 +181,47 @@
     </article>
   </div>
 
+  <h2 class="section">小説も書いています</h2>
+  <section class="novel">
+    <p class="lead">アルファポリスで「うめ」として書いています。<br>日常のふとした瞬間から生まれる、恋の物語や家族の物語を書いています。</p>
+    <div class="ncards">
+    <a class="ncard" href="https://www.alphapolis.co.jp/novel/668521870/758109255" target="_blank" rel="noopener">
+      <img class="cover" src="img/novel/758109255.webp" alt="親愛なるあなたへ" loading="lazy">
+      <h3>親愛なるあなたへ</h3>
+      <p class="meta">現代文学</p>
+      <p class="desc">大切な人に読んでほしい話。つらくても生きる、立ち上がる。</p>
+      <span class="more">読んでみる →</span>
+    </a>
+
+    <a class="ncard" href="https://www.alphapolis.co.jp/novel/668521870/767106746" target="_blank" rel="noopener">
+      <div class="cover blank"><span>お天道様はみている</span></div>
+      <h3>お天道様はみている</h3>
+      <p class="meta">現代文学</p>
+      <p class="desc">日常のはなし。</p>
+      <span class="more">読んでみる →</span>
+    </a>
+
+    <a class="ncard" href="https://www.alphapolis.co.jp/novel/668521870/933999896" target="_blank" rel="noopener">
+      <div class="cover blank"><span>天道虫</span></div>
+      <h3>天道虫</h3>
+      <p class="meta">ファンタジー</p>
+      <p class="desc">日頃のゆったりした話。</p>
+      <span class="more">読んでみる →</span>
+    </a>
+
+    <a class="ncard" href="https://www.alphapolis.co.jp/novel/668521870/988990791" target="_blank" rel="noopener">
+      <div class="cover blank"><span>にんげん、</span></div>
+      <h3>にんげん、</h3>
+      <p class="meta">エッセイ</p>
+      <p class="desc">人間について。</p>
+      <span class="more">読んでみる →</span>
+    </a>
+    </div>
+    <a class="btn ink" href="https://www.alphapolis.co.jp/author/detail/668521870" target="_blank" rel="noopener">ほかの作品もアルファポリスで読む</a>
+  </section>
+
   <footer>
-    © nyannyan ・ 各スタンプはLINE STOREで販売しています
+    © nyannyan ・ 各スタンプはLINE STOREで販売しています ・ 小説はアルファポリスで公開中
   </footer>
 </div>
 <script>
