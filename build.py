@@ -30,7 +30,7 @@ def tag(w):
 
 
 feature, rest = works[0], works[1:]
-cats = ["すべて"] + sorted({w["cat"] for w in rest}, key=["猫", "花火", "お花", "ごはん"].index)
+cats = ["すべて"] + sorted({w["cat"] for w in rest}, key=["猫", "犬", "花火", "お花", "ごはん"].index)
 
 cards = "\n".join(f'''
     <article class="card" data-cat="{escape(w["cat"])}">
